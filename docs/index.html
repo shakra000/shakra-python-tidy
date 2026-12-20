@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put your downloads in order · Shakra</title>
+<meta name="description" content="Paste the list of files in a messy folder and see exactly which folder each one belongs in. Free, no account, nothing leaves your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Put your downloads in order</h1>
+  <p class="lede">Paste the list of files in a messy folder and see exactly where each one belongs: images, documents, video, audio, archives, code. Nothing is uploaded, the sorting plan is made in this tab.</p>
+  <p class="lede ar" lang="ar" dir="rtl">الصق أسماء الملفات اللي بمجلد الترتيب، وشوف وين بينتمي كل ملف: صور، مستندات، فيديو، صوت، أرشيف، كود — بلا رفع وبلا حساب.</p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="Paste the file list">
+      <h2>1. List the folder</h2>
+      <pre class="cmd"><code>ls ~/Downloads</code></pre>
+      <p class="hint">One name per line. On a machine where you want the tool to do the moving, the command line version below handles the whole folder.</p>
+
+      <h2>2. Paste the names here</h2>
+      <label class="field-label" for="input">The file names</label>
+      <textarea id="input" spellcheck="false" dir="ltr" placeholder="photo-2026-11.jpg&#10;cv-final.pdf&#10;lesson-recording.mp4&#10;ubuntu-24.04.iso"></textarea>
+
+      <div class="toolbar">
+        <button type="button" class="primary" id="sample">Try it with a sample</button>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card result-col" aria-label="The plan">
+      <div class="result-head">
+        <h2>The plan</h2>
+        <p id="summary" class="summary">Nothing planned yet.</p>
+      </div>
+      <div id="folders" class="folders"></div>
+      <div id="rows" class="rows" role="table" aria-label="Where each file goes"></div>
+    </section>
+  </div>
+
+  <section class="card cli">
+    <h2>Or let it do the moving</h2>
+    <p class="hint">The command line version reads the real folder. Without <code>--apply</code> it only shows the plan; with it, it moves the files and writes an undo file, so one command puts everything back.</p>
+    <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/shakra000/shakra-python-tidy/main/tidy.py -o tidy.py
+python3 tidy.py ~/Downloads              # the plan, nothing moves
+python3 tidy.py ~/Downloads --apply      # do it
+python3 tidy.py ~/Downloads --undo tidy-undo-20261220-101500.json</code></pre>
+    <p class="hint">It never overwrites: a name that already exists in the target folder becomes <code>photo-2.jpg</code>. Hidden files and folders are left alone.</p>
+  </section>
+
+  <p class="note">This page shows the plan, it cannot touch your files: a web page has no access to your disk. The moving happens in the command line version, and only when you ask for it.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No tracking, no network calls.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="tidy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
