@@ -1,4 +1,8 @@
-# Put your downloads in order
+# tidy — sort a messy Downloads folder
+
+Sort a folder into Images, Documents, Video, Audio, Archives and Code. It shows the plan first, moves only when you ask, and writes an undo file.
+
+Live page: **https://shakra000.github.io/shakra-python-tidy/**
 
 > **بالعربية:** أداة ترتّب لك مجلد الفوضى: تقرأ الملفات وتوزّعها على مجلدات (صور، مستندات، فيديو، صوت، أرشيف، كود)، وما تلمس شي قبل ما توافق، وبتكتب ملف تراجع يرجّع كل شي بمكانه.
 
